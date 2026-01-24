@@ -1,216 +1,278 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
+
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Abdulrahman Alzahrani | Portfolio</title>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Abdulrahman Alzahrani | Professional Portfolio</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
     <script id="tailwind-config">
         tailwind.config = {
+            darkMode: "class",
             theme: {
                 extend: {
-                    fontFamily: {
-                        "sans": ["Inter", "sans-serif"],
-                        "serif": ["Crimson Pro", "serif"]
-                    },
                     colors: {
-                        brand: {
-                            gold: '#C5A059',
-                            dark: '#111111',
-                            light: '#F9F9F9'
-                        }
-                    }
+                        "primary": "#f4c025",
+                        "background-dark": "#0a0a0a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
                 },
             },
         }
     </script>
     <style type="text/tailwindcss">
-        html { scroll-behavior: smooth; }
-        body { @apply bg-brand-light text-brand-dark antialiased; }
-        
-        .sticky-sidebar {
-            @apply lg:sticky lg:top-0 lg:h-screen w-full lg:w-[40%] overflow-hidden bg-white;
+        body {
+            @apply bg-background-dark text-white font-display scroll-smooth;
         }
-        
-        .content-area {
-            @apply w-full lg:w-[60%] px-6 md:px-16 lg:px-24 py-12 lg:py-24;
+        .thin-gold-line {
+            @apply h-[1px] w-full bg-primary/20;
         }
-
-        .nav-item {
-            @apply text-[10px] uppercase tracking-[0.3em] font-semibold text-brand-dark/30 hover:text-brand-dark transition-all duration-300;
+        .section-padding {
+            @apply py-32;
         }
-
-        .section-header {
-            @apply text-[11px] uppercase tracking-[0.5em] font-bold text-brand-gold mb-12 flex items-center gap-4;
-        }
-
-        .section-header::after {
-            content: '';
-            @apply h-[1px] flex-grow bg-brand-gold/20;
-        }
-
-        .experience-card {
-            @apply relative border-l border-brand-dark/10 pl-8 pb-20 last:pb-0;
-        }
-
-        .experience-card::before {
-            content: '';
-            @apply absolute -left-[4.5px] top-0 w-2 h-2 rounded-full bg-brand-dark;
-        }
-
-        .portrait-img {
-            @apply w-full h-full object-cover filter grayscale contrast-125;
-            transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1), filter 1s ease;
-        }
-        
-        .portrait-container:hover .portrait-img {
-            @apply grayscale-0 scale-105;
+        .portrait-overlay {
+            background: linear-gradient(to right, #0a0a0a 0%, transparent 20%, transparent 80%, #0a0a0a 100%),
+                        linear-gradient(to bottom, transparent 80%, #0a0a0a 100%);
         }
     </style>
 </head>
-<body class="flex flex-col lg:flex-row min-h-screen">
 
-    <!-- Left Sidebar: Visual Identity -->
-    <aside class="sticky-sidebar portrait-container">
-        <img alt="Abdulrahman Alzahrani" class="portrait-img" src="IMG-20260121-WA0018.jpg"/>
-        <div class="absolute bottom-12 left-12 right-12 text-white mix-blend-difference">
-            <p class="text-[10px] uppercase tracking-[0.4em] font-bold mb-2">Based in Dammam, KSA</p>
-            <h2 class="serif text-3xl italic">Precision & Efficiency.</h2>
+<body class="selection:bg-primary selection:text-background-dark">
+    <nav class="fixed top-0 w-full z-50 mix-blend-difference">
+        <div class="max-w-[1400px] mx-auto px-10 h-24 flex items-center justify-between">
+            <span class="text-sm font-bold tracking-[0.4em] uppercase text-white/90">A. Alzahrani</span>
+            <div class="flex items-center gap-12">
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                    href="#about">About</a>
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                    href="#experience">Experience</a>
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                    href="#expertise">Expertise</a>
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                    href="#contact">Contact</a>
+            </div>
         </div>
-    </aside>
-
-    <!-- Right Content: The Dossier -->
-    <main class="content-area">
-        
-        <!-- Minimal Header Navigation -->
-        <nav class="flex justify-between items-center mb-32">
-            <div class="text-xl font-black tracking-tighter">AA.</div>
-            <div class="flex gap-8">
-                <a href="#summary" class="nav-item">About</a>
-                <a href="#experience" class="nav-item">Work</a>
-                <a href="#education" class="nav-item">Certs</a>
-                <a href="#contact" class="nav-item">Contact</a>
-            </div>
-        </nav>
-
-        <!-- Identity Section -->
-        <section class="mb-40" id="summary">
-            <h1 class="serif text-6xl md:text-8xl font-medium tracking-tight leading-[0.85] mb-12">
-                Supply Chain <br/>
-                <span class="italic font-light text-brand-gold">Architect.</span>
-            </h1>
-            <div class="max-w-xl">
-                <p class="text-xl font-light leading-relaxed text-brand-dark/70 mb-8">
-                    Abdulrahman Alzahrani is an Industrial Engineer dedicated to the optimization of global value chains. Currently elevating local content monitoring within Saudi Arabia's strategic procurement authority.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <span class="px-4 py-2 border border-brand-dark/10 rounded-full text-[10px] uppercase font-bold tracking-widest">Strategic Sourcing</span>
-                    <span class="px-4 py-2 border border-brand-dark/10 rounded-full text-[10px] uppercase font-bold tracking-widest">Lean Six Sigma</span>
-                    <span class="px-4 py-2 border border-brand-dark/10 rounded-full text-[10px] uppercase font-bold tracking-widest">SAP Certified</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section class="mb-40" id="experience">
-            <div class="section-header">The Trajectory</div>
-            
-            <div class="space-y-4">
-                <!-- LCGPA -->
-                <div class="experience-card">
-                    <span class="text-[10px] font-bold text-brand-gold uppercase tracking-widest">2023 — Present</span>
-                    <h3 class="text-2xl font-bold mt-2">Local Content Monitoring Sr. Specialist</h3>
-                    <p class="serif italic text-lg text-brand-dark/50">LCGPA, Riyadh</p>
-                    <p class="mt-6 text-brand-dark/70 font-light leading-relaxed max-w-lg">
-                        Driving national economic impact through meticulous monitoring of local content compliance and strategic government procurement frameworks.
+    </nav>
+    <section class="relative min-h-screen flex items-center overflow-hidden" id="home">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 portrait-overlay z-10"></div>
+            <img alt="Abdulrahman Alzahrani" class="w-full h-full object-cover grayscale opacity-40 brightness-75"
+                src="assests/image.jpg"/>
+        </div>
+        <div class="relative z-20 max-w-[1400px] mx-auto px-10 w-full flex flex-col items-start pt-20">
+            <div class="max-w-4xl">
+                <p class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-8">Supply Chain Professional</p>
+                <h1 class="text-7xl md:text-[8rem] font-light text-primary leading-[0.85] tracking-tighter mb-12">
+                    ABDULRAHMAN<br />
+                    <span class="font-bold opacity-90">ALZAHRANI</span>
+                </h1>
+                <div class="flex items-center gap-8 mt-4">
+                    <div class="h-[1px] w-20 bg-primary"></div>
+                    <p class="text-lg md:text-xl text-white/60 font-extralight tracking-widest uppercase">
+                        Industrial Engineer &amp; Local Content Specialist
                     </p>
                 </div>
-
-                <!-- Eli Lilly -->
-                <div class="experience-card">
-                    <span class="text-[10px] font-bold text-brand-dark/30 uppercase tracking-widest">2020 — 2023</span>
-                    <h3 class="text-2xl font-bold mt-2">Supply Chain Associate</h3>
-                    <p class="serif italic text-lg text-brand-dark/50">Eli Lilly and Company</p>
-                    <p class="mt-6 text-brand-dark/70 font-light leading-relaxed max-w-lg">
-                        Streamlined pharmaceutical supply routes and distribution logic, ensuring mission-critical medical supplies reached endpoints with zero latency.
+            </div>
+        </div>
+    </section>
+    <section class="section-padding" id="about">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-3">
+                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary">Summary</h2>
+                </div>
+                <div class="lg:col-span-8">
+                    <p class="text-3xl md:text-4xl font-extralight leading-relaxed text-white/80">
+                        A dedicated Supply Chain professional and Industrial Engineer passionate about strategic
+                        sourcing and operational excellence. Leveraging a data-driven approach to optimize local content
+                        and industrial processes with precision and strategic foresight.
                     </p>
                 </div>
-
-                <!-- ARGAS -->
-                <div class="experience-card">
-                    <span class="text-[10px] font-bold text-brand-dark/30 uppercase tracking-widest">2018 — 2020</span>
-                    <h3 class="text-2xl font-bold mt-2">Procurement Officer</h3>
-                    <p class="serif italic text-lg text-brand-dark/50">ARGAS - Arabian Geophysical & Surveying</p>
-                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-light text-brand-dark/60">
-                        <p>• Engineered DMAIC workflows to reduce operational waste.</p>
-                        <p>• Managed high-volume importation via SASO-SABER.</p>
-                        <p>• Strategic value-based sourcing and vendor negotiation.</p>
-                        <p>• Performed advanced procurement cycles within SAP.</p>
+            </div>
+        </div>
+    </section>
+    <div class="max-w-[1400px] mx-auto px-10">
+        <div class="thin-gold-line"></div>
+    </div>
+    <section class="section-padding" id="experience">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-3">
+                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-12">Experience</h2>
+                </div>
+                <div class="lg:col-span-9 space-y-20">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white/30 uppercase mt-2 w-32">2021 —
+                            Present</span>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="size-1.5 rounded-full bg-primary"></div>
+                                <h3 class="text-2xl font-light">Local Content Monitoring Sr. Specialist</h3>
+                            </div>
+                            <p class="text-white/40 mb-6 font-medium">LCGPA (Local Content &amp; Government Procurement
+                                Authority)</p>
+                            <p class="text-white/60 font-extralight max-w-2xl">
+                                Leading monitoring and compliance of local content requirements in major government
+                                contracts. Focused on strategic sourcing and supplier development to enhance national
+                                industrial capabilities.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white/30 uppercase mt-2 w-32">2019 —
+                            2021</span>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="size-1.5 rounded-full bg-primary"></div>
+                                <h3 class="text-2xl font-light">Associate Industrial Engineer</h3>
+                            </div>
+                            <p class="text-white/40 mb-6 font-medium">Eli Lilly and Company</p>
+                            <p class="text-white/60 font-extralight max-w-2xl">
+                                Implemented cost reduction initiatives through lean manufacturing and supply chain
+                                optimization. Managed vendor performance and negotiation cycles.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white/30 uppercase mt-2 w-32">2018 —
+                            2019</span>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="size-1.5 rounded-full bg-primary"></div>
+                                <h3 class="text-2xl font-light">Operations Planning Engineer</h3>
+                            </div>
+                            <p class="text-white/40 mb-6 font-medium">ARGAS</p>
+                            <p class="text-white/60 font-extralight max-w-2xl">
+                                Coordinated complex logistical frameworks for seismic survey operations.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Foundations Section -->
-        <section class="mb-40" id="education">
-            <div class="section-header">Foundations</div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="group">
-                    <h4 class="text-[10px] uppercase tracking-widest font-bold text-brand-dark/40 mb-4">Academic</h4>
-                    <div class="space-y-8">
-                        <div>
-                            <p class="font-bold">MITx on edX</p>
-                            <p class="serif italic font-light">MicroMasters, Logistics & SCM</p>
+        </div>
+    </section>
+    <div class="max-w-[1400px] mx-auto px-10">
+        <div class="thin-gold-line"></div>
+    </div>
+    <section class="section-padding" id="education">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-3">
+                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-12">Education</h2>
+                </div>
+                <div class="lg:col-span-9 space-y-12">
+                    <div>
+                        <h4 class="text-lg font-light mb-1">B.S. Industrial &amp; Systems Engineering</h4>
+                        <p class="text-white/40 text-sm tracking-wide">KING FAHD UNIVERSITY OF PETROLEUM &amp; MINERALS
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-light mb-1">Supply Chain Management MicroMasters</h4>
+                        <p class="text-white/40 text-sm tracking-wide">MASSACHUSETTS INSTITUTE OF TECHNOLOGY (MITx)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="max-w-[1400px] mx-auto px-10">
+        <div class="thin-gold-line"></div>
+    </div>
+    <section class="section-padding" id="expertise">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-3">
+                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-12">Expertise</h2>
+                </div>
+                <div class="lg:col-span-9">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Core Skill</p>
+                            <h4 class="text-white/80 font-light">Supply Chain<br />Management</h4>
                         </div>
-                        <div>
-                            <p class="font-bold">KFUPM</p>
-                            <p class="serif italic font-light">B.S. Industrial Engineering</p>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Core Skill</p>
+                            <h4 class="text-white/80 font-light">Strategic<br />Sourcing</h4>
+                        </div>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Process</p>
+                            <h4 class="text-white/80 font-light">Lean Six Sigma<br />Green Belt</h4>
+                        </div>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Process</p>
+                            <h4 class="text-white/80 font-light">Industrial<br />Engineering</h4>
+                        </div>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Specialty</p>
+                            <h4 class="text-white/80 font-light">Local Content<br />Monitoring</h4>
+                        </div>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Analytics</p>
+                            <h4 class="text-white/80 font-light">Supply Chain<br />Analytics</h4>
+                        </div>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Operations</p>
+                            <h4 class="text-white/80 font-light">Inventory<br />Management</h4>
+                        </div>
+                        <div class="group border-l border-white/10 pl-6 py-2">
+                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Operations</p>
+                            <h4 class="text-white/80 font-light">Strategic<br />Negotiation</h4>
                         </div>
                     </div>
                 </div>
-                
-                <div class="bg-white p-8 border border-brand-dark/5">
-                    <h4 class="text-[10px] uppercase tracking-widest font-bold text-brand-gold mb-6">Accreditations</h4>
-                    <ul class="space-y-4 text-xs font-semibold tracking-wide uppercase">
-                        <li class="flex justify-between border-b border-brand-dark/5 pb-2">
-                            <span>Lean Six Sigma Green Belt</span>
-                            <span class="text-brand-gold">✓</span>
-                        </li>
-                        <li class="flex justify-between border-b border-brand-dark/5 pb-2">
-                            <span>Supply Chain Analytics</span>
-                            <span class="text-brand-gold">✓</span>
-                        </li>
-                        <li class="flex justify-between border-b border-brand-dark/5 pb-2">
-                            <span>Supply Chain Fundamentals</span>
-                            <span class="text-brand-gold">✓</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span>Strategic Planning</span>
-                            <span class="text-brand-gold">✓</span>
-                        </li>
-                    </ul>
+            </div>
+        </div>
+    </section>
+    <section class="section-padding bg-white/5" id="contact">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-end">
+                <div class="lg:col-span-8">
+                    <h2 class="text-5xl md:text-7xl font-light tracking-tighter mb-12">AVAILABLE FOR<br /><span
+                            class="text-primary italic">STRATEGIC</span> PARTNERSHIPS</h2>
+                    <div
+                        class="flex flex-col md:flex-row gap-12 text-white/40 text-sm font-bold tracking-widest uppercase">
+                        <div>
+                            <p class="text-primary/50 mb-2">Location</p>
+                            <p class="text-white/80">An Nur, Dammam, KSA</p>
+                        </div>
+                        <div>
+                            <p class="text-primary/50 mb-2">Direct</p>
+                            <a class="text-white/80 hover:text-primary transition-colors" href="https://linkedin.com"
+                                target="_blank">Connect via LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 text-right">
+                    <a class="inline-block group" href="https://linkedin.com">
+                        <div class="flex items-center gap-4 text-primary">
+                            <span class="text-xs font-bold tracking-[0.3em] uppercase">Connect</span>
+                            <div
+                                class="size-16 border border-primary flex items-center justify-center rounded-full group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                                <span class="material-symbols-outlined">north_east</span>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="pt-20 border-t border-brand-dark/10">
-            <h2 class="serif text-5xl italic mb-12">Let's build <br/>sustainable value.</h2>
-            
-            <div class="flex flex-col space-y-6 mb-20">
-                <a href="tel:966570063550" class="text-2xl font-light hover:text-brand-gold transition-colors">+966 57 006 3550</a>
-                <a href="https://www.linkedin.com/in/abdulrahman-alzahrani-746b8815a" target="_blank" class="text-sm font-bold uppercase tracking-widest border-b border-brand-dark w-fit pb-1">LinkedIn Profile</a>
+        </div>
+    </section>
+    <footer class="py-12 border-t border-white/5">
+        <div
+            class="max-w-[1400px] mx-auto px-10 flex flex-col md:flex-row items-center justify-between text-[10px] font-bold tracking-[0.3em] text-white/20 uppercase">
+            <p>© 2024 Abdulrahman Alzahrani</p>
+            <div class="flex gap-10 mt-4 md:mt-0">
+                <a class="hover:text-primary transition-colors" href="#">Digital Portfolio</a>
+                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
             </div>
-
-            <footer class="flex justify-between items-center text-[9px] uppercase tracking-[0.3em] text-brand-dark/40">
-                <span>© 2026 Alzahrani</span>
-                <span>Industrial Excellence</span>
-            </footer>
-        </section>
-
-    </main>
+        </div>
+    </footer>
 
 </body>
+
 </html>
