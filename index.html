@@ -18,78 +18,448 @@
                 extend: {
                     colors: {
                         "primary": "#f4c025",
+                        "primary-light": "#C5A028",
                         "background-dark": "#0a0a0a",
+                        "bg-light": "#F8F8F5",
+                        "charcoal": "#1A1A1A",
+                        "gold-50": "rgba(244, 192, 37, 0.05)",
+                        "gold-100": "rgba(244, 192, 37, 0.1)",
+                        "gold-200": "rgba(244, 192, 37, 0.2)",
                     },
                     fontFamily: {
                         "display": ["Manrope", "sans-serif"]
                     },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'fade-in-left': 'fadeInLeft 0.8s ease-out',
+                        'fade-in-right': 'fadeInRight 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.8s ease-out',
+                        'slide-in-up': 'slideInUp 0.8s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        fadeInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        slideInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            'from': { opacity: '0.3' },
+                            'to': { opacity: '0.5' },
+                        },
+                    }
                 },
             },
         }
     </script>
     <style type="text/tailwindcss">
-        body {
-            @apply bg-background-dark text-white font-display scroll-smooth;
+        /* Dark mode styles */
+        .dark body {
+            @apply bg-background-dark text-white;
         }
-        .thin-gold-line {
+        .dark .thin-gold-line {
             @apply h-[1px] w-full bg-primary/20;
         }
-        .section-padding {
-            @apply py-32;
-        }
-        .portrait-overlay {
+        .dark .portrait-overlay {
             background: linear-gradient(to right, #0a0a0a 0%, transparent 20%, transparent 80%, #0a0a0a 100%),
                         linear-gradient(to bottom, transparent 80%, #0a0a0a 100%);
+        }
+        .dark nav {
+            @apply mix-blend-difference;
+        }
+        .dark .expertise-card {
+            @apply border-l border-white/10;
+        }
+        .dark .contact-section {
+            @apply bg-white/5;
+        }
+        .dark footer {
+            @apply border-t border-white/5;
+        }
+        
+        /* Light mode styles */
+        .light body {
+            @apply bg-bg-light text-charcoal;
+        }
+        .light .thin-gold-line {
+            @apply h-[1px] w-full bg-primary-light/30;
+        }
+        .light .portrait-overlay {
+            background: linear-gradient(to right, #F8F8F5 0%, transparent 40%, transparent 60%, #F8F8F5 100%),
+                        linear-gradient(to bottom, transparent 70%, #F8F8F5 100%);
+        }
+        .light nav {
+            @apply bg-bg-light/80 backdrop-blur-md border-b border-gray-100;
+        }
+        .light .expertise-card {
+            @apply border border-gray-200 bg-white/50 transition-all duration-300 hover:border-primary-light/50 hover:shadow-sm;
+        }
+        .light .expertise-section {
+            @apply bg-white/30;
+        }
+        .light .contact-section {
+            @apply bg-gray-100/50;
+        }
+        .light footer {
+            @apply bg-bg-light border-t border-gray-200;
+        }
+        
+        /* Common styles */
+        body {
+            @apply font-display scroll-smooth selection:bg-primary selection:text-background-dark;
+        }
+        .light body {
+            @apply selection:bg-primary-light selection:text-white;
+        }
+        .section-padding {
+            @apply py-20 md:py-32;
+        }
+        .theme-toggle {
+            @apply fixed top-8 right-8 z-50 size-12 rounded-full bg-primary/10 backdrop-blur-sm flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-primary/20;
+        }
+        .light .theme-toggle {
+            @apply bg-primary-light/20 hover:bg-primary-light/30;
+        }
+        
+        /* Premium Glass Effect for Navbar */
+        nav {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(10, 10, 10, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.85) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(244, 192, 37, 0.1);
+        }
+        
+        .light nav {
+            background: rgba(248, 248, 245, 0.1);
+        }
+        
+        .light nav.scrolled {
+            background: rgba(248, 248, 245, 0.95) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(197, 160, 40, 0.1);
+        }
+        
+        /* Premium Scroll Animation Classes */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-element.delay-1 {
+            transition-delay: 0.1s;
+        }
+        
+        .reveal-element.delay-2 {
+            transition-delay: 0.2s;
+        }
+        
+        .reveal-element.delay-3 {
+            transition-delay: 0.3s;
+        }
+        
+        .reveal-element.delay-4 {
+            transition-delay: 0.4s;
+        }
+        
+        .reveal-element.delay-5 {
+            transition-delay: 0.5s;
+        }
+        
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .dark ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(244, 192, 37, 0.2), rgba(244, 192, 37, 0.1));
+            border-radius: 6px;
+            border: 2px solid rgba(10, 10, 10, 0.5);
+        }
+        
+        .light ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(197, 160, 40, 0.2), rgba(197, 160, 40, 0.1));
+            border-radius: 6px;
+            border: 2px solid rgba(248, 248, 245, 0.5);
+        }
+        
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(244, 192, 37, 0.3), rgba(244, 192, 37, 0.2));
+        }
+        
+        .light ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(197, 160, 40, 0.3), rgba(197, 160, 40, 0.2));
+        }
+
+        /* Hide scrollbar but keep scrolling */
+        body {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        body::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+        
+        /* Premium Gradient Effects */
+        .gold-gradient {
+            background: linear-gradient(135deg, #f4c025 0%, #e6b310 100%);
+        }
+        
+        .light .gold-gradient {
+            background: linear-gradient(135deg, #C5A028 0%, #B8911E 100%);
+        }
+        
+        /* Hero Image Positioning */
+        .hero-image-container {
+            transform: translateY(80px);
+            filter: grayscale(100%) contrast(110%);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dark .hero-image-container {
+            opacity: 0.35;
+            filter: grayscale(100%) contrast(120%) brightness(70%);
+        }
+        
+        .light .hero-image-container {
+            opacity: 0.18;
+            filter: grayscale(100%) contrast(125%) brightness(110%);
+        }
+        
+        /* Premium Card Hover Effects */
+        .expertise-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .expertise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(244, 192, 37, 0.1), transparent);
+            transition: left 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .expertise-card:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium Contact Button */
+        .contact-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(244, 192, 37, 0.2), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .contact-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Premium Section Dividers */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(244, 192, 37, 0.3), transparent);
+        }
+        
+        .light .section-divider {
+            background: linear-gradient(90deg, transparent, rgba(197, 160, 40, 0.2), transparent);
+        }
+        
+        /* Text Glow Effects */
+        .text-glow {
+            text-shadow: 0 0 40px rgba(244, 192, 37, 0.3);
+        }
+        
+        .light .text-glow {
+            text-shadow: 0 0 40px rgba(197, 160, 40, 0.2);
+        }
+        
+        /* Floating Animation */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .theme-toggle {
+                @apply top-4 right-4 size-10;
+            }
+            nav .nav-links {
+                @apply gap-6;
+            }
+            #home h1 {
+                @apply text-5xl md:text-[8rem];
+            }
+            .section-padding {
+                @apply py-16;
+            }
+            .hero-image-container {
+                transform: translateY(60px);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            nav .nav-links {
+                @apply hidden;
+            }
+            #home h1 {
+                @apply text-4xl;
+            }
+            .grid-cols-2 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            .hero-image-container {
+                transform: translateY(40px);
+            }
         }
     </style>
 </head>
 
-<body class="selection:bg-primary selection:text-background-dark">
-    <nav class="fixed top-0 w-full z-50 mix-blend-difference">
-        <div class="max-w-[1400px] mx-auto px-10 h-24 flex items-center justify-between">
-            <span class="text-sm font-bold tracking-[0.4em] uppercase text-white/90">A. Alzahrani</span>
-            <div class="flex items-center gap-12">
-                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle floating" id="themeToggle">
+        <span class="material-symbols-outlined text-primary dark:block hidden">light_mode</span>
+        <span class="material-symbols-outlined text-primary-light light:block hidden">dark_mode</span>
+    </div>
+
+    <nav class="fixed top-0 w-full z-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10 h-20 md:h-24 flex items-center justify-between">
+            <span
+                class="text-sm font-bold tracking-[0.4em] uppercase dark:text-white/90 text-charcoal reveal-element">A.
+                Alzahrani</span>
+            <div class="flex items-center gap-8 md:gap-12 nav-links">
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary dark:hover:text-primary light:hover:text-primary-light transition-all duration-300 transform hover:translate-y-[-2px] dark:text-white/60 text-charcoal/60 reveal-element delay-1"
                     href="#about">About</a>
-                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary dark:hover:text-primary light:hover:text-primary-light transition-all duration-300 transform hover:translate-y-[-2px] dark:text-white/60 text-charcoal/60 reveal-element delay-2"
                     href="#experience">Experience</a>
-                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary dark:hover:text-primary light:hover:text-primary-light transition-all duration-300 transform hover:translate-y-[-2px] dark:text-white/60 text-charcoal/60 reveal-element delay-3"
                     href="#expertise">Expertise</a>
-                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary transition-colors"
+                <a class="text-[10px] font-bold tracking-[0.3em] uppercase hover:text-primary dark:hover:text-primary light:hover:text-primary-light transition-all duration-300 transform hover:translate-y-[-2px] dark:text-white/60 text-charcoal/60 reveal-element delay-4"
                     href="#contact">Contact</a>
             </div>
         </div>
     </nav>
+
     <section class="relative min-h-screen flex items-center overflow-hidden" id="home">
         <div class="absolute inset-0 z-0">
             <div class="absolute inset-0 portrait-overlay z-10"></div>
-            <img alt="Abdulrahman Alzahrani" class="w-full h-full object-cover grayscale opacity-40 brightness-75"
-                src="assests/image.jpg"/>
+            <div class="absolute inset-0 hero-image-container">
+                <img alt="Abdulrahman Alzahrani" class="w-full h-full object-cover" src="assets/image.jpg" />
+            </div>
+            <!-- Subtle gradient overlay -->
+            <div
+                class="absolute inset-0 z-5 bg-gradient-to-b from-transparent via-transparent to-background-dark dark:to-background-dark light:to-bg-light opacity-70">
+            </div>
         </div>
-        <div class="relative z-20 max-w-[1400px] mx-auto px-10 w-full flex flex-col items-start pt-20">
+        <div class="relative z-20 max-w-[1400px] mx-auto px-6 md:px-10 w-full flex flex-col items-start pt-40">
             <div class="max-w-4xl">
-                <p class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-8">Supply Chain Professional</p>
-                <h1 class="text-7xl md:text-[8rem] font-light text-primary leading-[0.85] tracking-tighter mb-12">
+                <p
+                    class="dark:text-primary light:text-primary-light text-xs font-bold tracking-[0.5em] uppercase mb-8 reveal-element">
+                    Supply Chain Professional</p>
+                <h1
+                    class="text-4xl md:text-7xl lg:text-[8rem] font-light dark:text-primary light:text-primary-light leading-[0.85] tracking-tighter mb-12 reveal-element delay-1 text-glow">
                     ABDULRAHMAN<br />
-                    <span class="font-bold opacity-90">ALZAHRANI</span>
+                    <span
+                        class="font-bold dark:opacity-90 light:text-primary-light light:font-extrabold">ALZAHRANI</span>
                 </h1>
                 <div class="flex items-center gap-8 mt-4">
-                    <div class="h-[1px] w-20 bg-primary"></div>
-                    <p class="text-lg md:text-xl text-white/60 font-extralight tracking-widest uppercase">
+                    <div class="h-[1px] w-20 dark:bg-primary light:bg-primary-light reveal-element delay-2"></div>
+                    <p
+                        class="text-lg md:text-xl dark:text-white/60 light:text-charcoal/50 font-extralight tracking-widest uppercase reveal-element delay-3">
                         Industrial Engineer &amp; Local Content Specialist
                     </p>
+                </div>
+                <!-- Subtle scroll indicator -->
+                <div class="mt-24 reveal-element delay-4">
+                    <div class="flex flex-col items-center">
+                        <span
+                            class="text-xs tracking-[0.3em] uppercase dark:text-white/30 light:text-charcoal/30 mb-2">Scroll</span>
+                        <div class="w-[1px] h-16 dark:bg-primary/30 light:bg-primary-light/30 relative overflow-hidden">
+                            <div
+                                class="absolute top-0 left-0 w-full h-8 dark:bg-primary light:bg-primary-light animate-pulse-slow">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="section-divider mx-auto max-w-[1400px] px-6 md:px-10 reveal-element"></div>
+
     <section class="section-padding" id="about">
-        <div class="max-w-[1400px] mx-auto px-10">
-            <div class="grid lg:grid-cols-12 gap-10">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-10">
                 <div class="lg:col-span-3">
-                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary">Summary</h2>
+                    <h2
+                        class="dark:text-primary light:text-primary-light text-xs font-bold tracking-[0.4em] uppercase reveal-element">
+                        Summary</h2>
                 </div>
                 <div class="lg:col-span-8">
-                    <p class="text-3xl md:text-4xl font-extralight leading-relaxed text-white/80">
+                    <p
+                        class="text-2xl md:text-3xl lg:text-4xl font-extralight leading-relaxed dark:text-white/80 light:text-charcoal/90 reveal-element delay-1">
                         A dedicated Supply Chain professional and Industrial Engineer passionate about strategic
                         sourcing and operational excellence. Leveraging a data-driven approach to optimize local content
                         and industrial processes with precision and strategic foresight.
@@ -98,58 +468,79 @@
             </div>
         </div>
     </section>
-    <div class="max-w-[1400px] mx-auto px-10">
-        <div class="thin-gold-line"></div>
-    </div>
+
+    <div class="section-divider mx-auto max-w-[1400px] px-6 md:px-10 reveal-element delay-1"></div>
+
     <section class="section-padding" id="experience">
-        <div class="max-w-[1400px] mx-auto px-10">
-            <div class="grid lg:grid-cols-12 gap-10">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-10">
                 <div class="lg:col-span-3">
-                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-12">Experience</h2>
+                    <h2
+                        class="dark:text-primary light:text-primary-light text-xs font-bold tracking-[0.4em] uppercase mb-8 md:mb-12 reveal-element">
+                        Experience</h2>
                 </div>
-                <div class="lg:col-span-9 space-y-20">
-                    <div class="flex flex-col md:flex-row md:items-start gap-6">
-                        <span class="text-[10px] font-bold tracking-widest text-white/30 uppercase mt-2 w-32">2021 —
-                            Present</span>
+                <div class="lg:col-span-9 space-y-12 md:space-y-20">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6 reveal-element">
+                        <span
+                            class="text-[10px] font-bold tracking-widest dark:text-white/30 light:text-gray-400 uppercase mt-2 w-32">2021
+                            — Present</span>
                         <div class="flex-1">
                             <div class="flex items-center gap-2 mb-2">
-                                <div class="size-1.5 rounded-full bg-primary"></div>
-                                <h3 class="text-2xl font-light">Local Content Monitoring Sr. Specialist</h3>
+                                <div
+                                    class="size-1.5 rounded-full dark:bg-primary light:bg-primary-light animate-pulse-slow">
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light dark:text-white light:text-primary-light">
+                                    Local
+                                    Content Monitoring Sr. Specialist</h3>
                             </div>
-                            <p class="text-white/40 mb-6 font-medium">LCGPA (Local Content &amp; Government Procurement
-                                Authority)</p>
-                            <p class="text-white/60 font-extralight max-w-2xl">
+                            <p
+                                class="dark:text-white/40 light:text-primary-light light:font-bold light:text-sm light:tracking-wider mb-6 font-medium">
+                                LCGPA (Local Content &amp; Government Procurement Authority)</p>
+                            <p class="dark:text-white/60 light:text-charcoal/70 font-extralight max-w-2xl">
                                 Leading monitoring and compliance of local content requirements in major government
                                 contracts. Focused on strategic sourcing and supplier development to enhance national
                                 industrial capabilities.
                             </p>
                         </div>
                     </div>
-                    <div class="flex flex-col md:flex-row md:items-start gap-6">
-                        <span class="text-[10px] font-bold tracking-widest text-white/30 uppercase mt-2 w-32">2019 —
-                            2021</span>
+                    <div class="flex flex-col md:flex-row md:items-start gap-6 reveal-element delay-1">
+                        <span
+                            class="text-[10px] font-bold tracking-widest dark:text-white/30 light:text-gray-400 uppercase mt-2 w-32">2019
+                            — 2021</span>
                         <div class="flex-1">
                             <div class="flex items-center gap-2 mb-2">
-                                <div class="size-1.5 rounded-full bg-primary"></div>
-                                <h3 class="text-2xl font-light">Associate Industrial Engineer</h3>
+                                <div
+                                    class="size-1.5 rounded-full dark:bg-primary light:bg-primary-light animate-pulse-slow">
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light dark:text-white light:text-primary-light">
+                                    Associate
+                                    Industrial Engineer</h3>
                             </div>
-                            <p class="text-white/40 mb-6 font-medium">Eli Lilly and Company</p>
-                            <p class="text-white/60 font-extralight max-w-2xl">
+                            <p
+                                class="dark:text-white/40 light:text-primary-light light:font-bold light:text-sm light:tracking-wider mb-6 font-medium">
+                                Eli Lilly and Company</p>
+                            <p class="dark:text-white/60 light:text-charcoal/70 font-extralight max-w-2xl">
                                 Implemented cost reduction initiatives through lean manufacturing and supply chain
                                 optimization. Managed vendor performance and negotiation cycles.
                             </p>
                         </div>
                     </div>
-                    <div class="flex flex-col md:flex-row md:items-start gap-6">
-                        <span class="text-[10px] font-bold tracking-widest text-white/30 uppercase mt-2 w-32">2018 —
-                            2019</span>
+                    <div class="flex flex-col md:flex-row md:items-start gap-6 reveal-element delay-2">
+                        <span
+                            class="text-[10px] font-bold tracking-widest dark:text-white/30 light:text-gray-400 uppercase mt-2 w-32">2018
+                            — 2019</span>
                         <div class="flex-1">
                             <div class="flex items-center gap-2 mb-2">
-                                <div class="size-1.5 rounded-full bg-primary"></div>
-                                <h3 class="text-2xl font-light">Operations Planning Engineer</h3>
+                                <div
+                                    class="size-1.5 rounded-full dark:bg-primary light:bg-primary-light animate-pulse-slow">
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-light dark:text-white light:text-primary-light">
+                                    Operations Planning Engineer</h3>
                             </div>
-                            <p class="text-white/40 mb-6 font-medium">ARGAS</p>
-                            <p class="text-white/60 font-extralight max-w-2xl">
+                            <p
+                                class="dark:text-white/40 light:text-primary-light light:font-bold light:text-sm light:tracking-wider mb-6 font-medium">
+                                ARGAS</p>
+                            <p class="dark:text-white/60 light:text-charcoal/70 font-extralight max-w-2xl">
                                 Coordinated complex logistical frameworks for seismic survey operations.
                             </p>
                         </div>
@@ -158,102 +549,148 @@
             </div>
         </div>
     </section>
-    <div class="max-w-[1400px] mx-auto px-10">
-        <div class="thin-gold-line"></div>
-    </div>
+
+    <div class="section-divider mx-auto max-w-[1400px] px-6 md:px-10 reveal-element delay-2"></div>
+
     <section class="section-padding" id="education">
-        <div class="max-w-[1400px] mx-auto px-10">
-            <div class="grid lg:grid-cols-12 gap-10">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-10">
                 <div class="lg:col-span-3">
-                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-12">Education</h2>
+                    <h2
+                        class="dark:text-primary light:text-primary-light text-xs font-bold tracking-[0.4em] uppercase mb-8 md:mb-12 reveal-element">
+                        Education</h2>
                 </div>
-                <div class="lg:col-span-9 space-y-12">
-                    <div>
-                        <h4 class="text-lg font-light mb-1">B.S. Industrial &amp; Systems Engineering</h4>
-                        <p class="text-white/40 text-sm tracking-wide">KING FAHD UNIVERSITY OF PETROLEUM &amp; MINERALS
-                        </p>
+                <div class="lg:col-span-9 space-y-8 md:space-y-12">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 reveal-element">
+                        <div>
+                            <h4
+                                class="text-lg md:text-xl lg:text-2xl font-light dark:text-white light:text-primary-light mb-1 md:mb-2">
+                                B.S. Industrial &amp; Systems Engineering</h4>
+                            <p class="dark:text-white/40 light:text-gray-400 text-sm tracking-wide">KING FAHD UNIVERSITY
+                                OF PETROLEUM &amp; MINERALS</p>
+                        </div>
+                        <span
+                            class="dark:hidden light:block text-primary-light font-bold text-[10px] tracking-widest">GRADUATED</span>
                     </div>
-                    <div>
-                        <h4 class="text-lg font-light mb-1">Supply Chain Management MicroMasters</h4>
-                        <p class="text-white/40 text-sm tracking-wide">MASSACHUSETTS INSTITUTE OF TECHNOLOGY (MITx)</p>
+                    <div class="flex flex-col md:flex-row justify-between items-baseline gap-4 reveal-element delay-1">
+                        <div>
+                            <h4
+                                class="text-lg md:text-xl lg:text-2xl font-light dark:text-white light:text-primary-light mb-1 md:mb-2">
+                                Supply Chain Management MicroMasters</h4>
+                            <p class="dark:text-white/40 light:text-gray-400 text-sm tracking-wide">MASSACHUSETTS
+                                INSTITUTE OF TECHNOLOGY (MITx)</p>
+                        </div>
+                        <span
+                            class="dark:hidden light:block text-primary-light font-bold text-[10px] tracking-widest">CERTIFIED</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <div class="max-w-[1400px] mx-auto px-10">
-        <div class="thin-gold-line"></div>
-    </div>
-    <section class="section-padding" id="expertise">
-        <div class="max-w-[1400px] mx-auto px-10">
-            <div class="grid lg:grid-cols-12 gap-10">
+
+    <div class="section-divider mx-auto max-w-[1400px] px-6 md:px-10 reveal-element delay-1"></div>
+
+    <section class="section-padding expertise-section" id="expertise">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-10">
                 <div class="lg:col-span-3">
-                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-12">Expertise</h2>
+                    <h2
+                        class="dark:text-primary light:text-primary-light text-xs font-bold tracking-[0.4em] uppercase mb-8 md:mb-12 reveal-element">
+                        Expertise</h2>
                 </div>
                 <div class="lg:col-span-9">
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Core Skill</p>
-                            <h4 class="text-white/80 font-light">Supply Chain<br />Management</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Core Skill</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">Supply
+                                Chain<br />Management</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Core Skill</p>
-                            <h4 class="text-white/80 font-light">Strategic<br />Sourcing</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-1">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Core Skill</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">
+                                Strategic<br />Sourcing</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Process</p>
-                            <h4 class="text-white/80 font-light">Lean Six Sigma<br />Green Belt</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-2">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Process</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">Lean Six
+                                Sigma<br />Green Belt</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Process</p>
-                            <h4 class="text-white/80 font-light">Industrial<br />Engineering</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-3">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Process</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">
+                                Industrial<br />Engineering</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Specialty</p>
-                            <h4 class="text-white/80 font-light">Local Content<br />Monitoring</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-4">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Specialty</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">Local
+                                Content<br />Monitoring</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Analytics</p>
-                            <h4 class="text-white/80 font-light">Supply Chain<br />Analytics</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-5">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Analytics</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">Supply
+                                Chain<br />Analytics</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Operations</p>
-                            <h4 class="text-white/80 font-light">Inventory<br />Management</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-2">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Operations</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">
+                                Inventory<br />Management</h4>
                         </div>
-                        <div class="group border-l border-white/10 pl-6 py-2">
-                            <p class="text-white/30 text-[10px] font-bold tracking-widest mb-4 uppercase">Operations</p>
-                            <h4 class="text-white/80 font-light">Strategic<br />Negotiation</h4>
+                        <div class="expertise-card pl-6 py-4 md:py-2 reveal-element delay-3">
+                            <p
+                                class="dark:text-white/30 light:text-primary-light text-[10px] font-bold tracking-widest mb-4 uppercase">
+                                Operations</p>
+                            <h4 class="dark:text-white/80 light:text-primary-light font-light md:font-light">
+                                Strategic<br />Negotiation</h4>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <section class="section-padding bg-white/5" id="contact">
-        <div class="max-w-[1400px] mx-auto px-10">
-            <div class="grid lg:grid-cols-12 gap-10 items-end">
+
+    <div class="section-divider mx-auto max-w-[1400px] px-6 md:px-10 reveal-element delay-2"></div>
+
+    <section class="section-padding contact-section" id="contact">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-10 items-end">
                 <div class="lg:col-span-8">
-                    <h2 class="text-5xl md:text-7xl font-light tracking-tighter mb-12">AVAILABLE FOR<br /><span
-                            class="text-primary italic">STRATEGIC</span> PARTNERSHIPS</h2>
+                    <h2
+                        class="text-3xl md:text-5xl lg:text-7xl font-light tracking-tighter mb-8 md:mb-12 dark:text-white light:text-primary-light reveal-element text-glow">
+                        AVAILABLE FOR<br /><span
+                            class="dark:text-primary light:text-primary-light italic">STRATEGIC</span> PARTNERSHIPS</h2>
                     <div
-                        class="flex flex-col md:flex-row gap-12 text-white/40 text-sm font-bold tracking-widest uppercase">
-                        <div>
-                            <p class="text-primary/50 mb-2">Location</p>
-                            <p class="text-white/80">An Nur, Dammam, KSA</p>
+                        class="flex flex-col md:flex-row gap-8 md:gap-12 dark:text-white/40 light:text-gray-500 text-sm font-bold tracking-widest uppercase">
+                        <div class="reveal-element delay-1">
+                            <p class="dark:text-primary/50 light:text-primary-light/70 mb-2">Location</p>
+                            <p class="dark:text-white/80 light:text-charcoal">An Nur, Dammam, KSA</p>
                         </div>
-                        <div>
-                            <p class="text-primary/50 mb-2">Direct</p>
-                            <a class="text-white/80 hover:text-primary transition-colors" href="https://linkedin.com"
-                                target="_blank">Connect via LinkedIn</a>
+                        <div class="reveal-element delay-2">
+                            <p class="dark:text-primary/50 light:text-primary-light/70 mb-2">Direct</p>
+                            <a class="dark:text-white/80 light:text-charcoal hover:dark:text-primary hover:light:text-primary-light transition-colors"
+                                href="https://linkedin.com" target="_blank">Connect via LinkedIn</a>
                         </div>
                     </div>
                 </div>
                 <div class="lg:col-span-4 text-right">
-                    <a class="inline-block group" href="https://linkedin.com">
-                        <div class="flex items-center gap-4 text-primary">
+                    <a class="inline-block group contact-button reveal-element delay-3" href="https://linkedin.com">
+                        <div class="flex items-center gap-4 dark:text-primary light:text-primary-light relative z-10">
                             <span class="text-xs font-bold tracking-[0.3em] uppercase">Connect</span>
                             <div
-                                class="size-16 border border-primary flex items-center justify-center rounded-full group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                                class="size-14 md:size-16 border dark:border-primary light:border-primary-light flex items-center justify-center rounded-full group-hover:dark:bg-primary group-hover:light:bg-primary-light group-hover:dark:text-background-dark group-hover:light:text-white transition-all duration-500 group-hover:scale-110">
                                 <span class="material-symbols-outlined">north_east</span>
                             </div>
                         </div>
@@ -262,17 +699,193 @@
             </div>
         </div>
     </section>
-    <footer class="py-12 border-t border-white/5">
+
+    <footer class="py-8 md:py-12">
         <div
-            class="max-w-[1400px] mx-auto px-10 flex flex-col md:flex-row items-center justify-between text-[10px] font-bold tracking-[0.3em] text-white/20 uppercase">
-            <p>© 2024 Abdulrahman Alzahrani</p>
-            <div class="flex gap-10 mt-4 md:mt-0">
-                <a class="hover:text-primary transition-colors" href="#">Digital Portfolio</a>
-                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            class="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between text-[10px] font-bold tracking-[0.3em] dark:text-white/20 light:text-gray-400 uppercase">
+            <p class="reveal-element">© 2024 Abdulrahman Alzahrani</p>
+            <div class="flex gap-6 md:gap-10 mt-4 md:mt-0">
+                <a class="hover:dark:text-primary hover:light:text-primary-light transition-colors reveal-element delay-1"
+                    href="#">Digital Portfolio</a>
+                <a class="hover:dark:text-primary hover:light:text-primary-light transition-colors reveal-element delay-2"
+                    href="#">Privacy Policy</a>
             </div>
         </div>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            const nav = document.querySelector('nav');
+
+            // Check for saved theme or default to dark
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            html.classList.toggle('light', savedTheme === 'light');
+            html.classList.toggle('dark', savedTheme === 'dark');
+
+            themeToggle.addEventListener('click', function () {
+                if (html.classList.contains('dark')) {
+                    html.classList.replace('dark', 'light');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    html.classList.replace('light', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+
+            // Premium scroll handling with throttle
+            let ticking = false;
+            let lastScrollY = 0;
+
+            function handleScroll() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        const currentScrollY = window.scrollY;
+
+                        // Sticky navbar with premium effect
+                        if (currentScrollY > 50) {
+                            nav.classList.add('scrolled');
+                        } else {
+                            nav.classList.remove('scrolled');
+                        }
+
+                        // Parallax effect for hero image
+                        const heroImage = document.querySelector('.hero-image-container');
+                        if (heroImage && currentScrollY < window.innerHeight) {
+                            const parallaxValue = currentScrollY * 0.3;
+                            heroImage.style.transform = `translateY(${80 + parallaxValue}px) scale(${1 + currentScrollY * 0.00015})`;
+                        }
+
+                        // Trigger reveal animations with offset
+                        const revealElements = document.querySelectorAll('.reveal-element:not(.visible)');
+                        const windowHeight = window.innerHeight;
+                        const revealOffset = 100;
+
+                        revealElements.forEach(element => {
+                            const elementTop = element.getBoundingClientRect().top;
+                            const elementVisible = 150;
+
+                            if (elementTop < windowHeight - elementVisible) {
+                                element.classList.add('visible');
+                            }
+                        });
+
+                        ticking = false;
+                    });
+
+                    ticking = true;
+                }
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Add smooth scroll with offset for navbar
+                        const navbarHeight = nav.offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        const offsetPosition = targetPosition - navbarHeight - 20;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Initialize all visible elements
+            function initAnimations() {
+                const revealElements = document.querySelectorAll('.reveal-element');
+                const windowHeight = window.innerHeight;
+
+                revealElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+
+            // Enhanced hover effects for cards
+            const expertiseCards = document.querySelectorAll('.expertise-card');
+            expertiseCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-8px) scale(1.02)';
+                    card.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                    card.style.boxShadow = '';
+                });
+            });
+
+            // Premium page load animation
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                initAnimations();
+            }, 100);
+
+            // Add scroll event listener
+            window.addEventListener('scroll', handleScroll, { passive: true });
+
+            // Trigger initial animations
+            handleScroll();
+
+            // Add cursor trail effect for premium feel
+            const cursorTrail = document.createElement('div');
+            cursorTrail.className = 'cursor-trail';
+            cursorTrail.style.cssText = `
+                position: fixed;
+                width: 8px;
+                height: 8px;
+                background: rgba(244, 192, 37, 0.3);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                opacity: 0;
+                transition: opacity 0.3s;
+            `;
+            document.body.appendChild(cursorTrail);
+
+            let mouseX = 0;
+            let mouseY = 0;
+            let trailX = 0;
+            let trailY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorTrail.style.opacity = '1';
+            });
+
+            function animateCursor() {
+                const diffX = mouseX - trailX;
+                const diffY = mouseY - trailY;
+
+                trailX += diffX * 0.1;
+                trailY += diffY * 0.1;
+
+                cursorTrail.style.left = trailX - 4 + 'px';
+                cursorTrail.style.top = trailY - 4 + 'px';
+
+                requestAnimationFrame(animateCursor);
+            }
+
+            animateCursor();
+        });
+    </script>
 </body>
 
 </html>
